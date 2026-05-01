@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SentientQ | Executive Brand Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="reputation.js" defer></script>
+</head>
+<body>
+    <nav>
+        <div class="logo">SENTIENT<span style="color:#fff">Q</span></div>
+        <div class="nav-links">
+            <a href="/">Analyzer</a>
+            <a href="/reputation_ui" class="active">Reputation Hub</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="title-section" style="margin-bottom: 2rem;">
+            <h1>Executive Reputation Dashboard</h1>
+            <p class="subtitle">Real-world Brand Stability via Tr(ρ²) Trace Purity</p>
+        </div>
+
+        <div class="glass-panel" style="padding: 1.5rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+                <h3 style="font-family: 'Space Grotesk', sans-serif; color: white;">Global Market Consensus</h3>
+                <button onclick="loadReputationData()" style="padding: 0.5rem 1.5rem; font-size: 0.9rem;">Refresh Telemetry</button>
+            </div>
+            
+            <div id="loader" class="loader" style="margin: 2rem auto;"></div>
+
+            <div class="table-container">
+                <table id="reputationTable" style="display: none; opacity: 0; transition: opacity 0.5s;">
+                    <thead>
+                        <tr>
+                            <th>Brand / Entity</th>
+                            <th>Sample Size</th>
+                            <th>Positive %</th>
+                            <th>Negative %</th>
+                            <th>Stability Tr(ρ²)</th>
+                            <th>Market Verdict</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

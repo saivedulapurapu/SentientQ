@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SentientQ | Quantum Sentiment Analyzer</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <nav>
+        <div class="logo">SENTIENT<span style="color:#fff">Q</span></div>
+        <div class="nav-links">
+            <a href="/" class="active">Analyzer</a>
+            <a href="/reputation_ui">Reputation Hub</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="title-section">
+            <h1>Quantum Explainability Console</h1>
+            <p class="subtitle">Observe the collapse of linguistic superpositions in real-time.</p>
+        </div>
+
+        <div class="glass-panel">
+            <div class="input-group">
+                <input type="text" id="analyzerInput" placeholder="Enter a sentence to simulate quantum sentiment extraction..." autocomplete="off">
+                <button id="analyzeBtn" onclick="runAnalysis()">Collapse State</button>
+            </div>
+            <div id="loader" class="loader"></div>
+            
+            <div id="resultsArea" class="dashboard-grid" style="display: none; opacity: 0; transition: opacity 0.5s;">
+                <!-- Section 1: Signal Preparation -->
+                <div class="card">
+                    <h3>1. Word Signal Encoding</h3>
+                    <p style="color:var(--text-muted); font-size:0.85rem; margin-bottom:10px;">How words are mapped to quantum rotations</p>
+                    <div class="data-display" id="latentMap">...</div>
+                </div>
+
+                <!-- Section 2: Semantic Weighting -->
+                <div class="card">
+                    <h3>2. Sentiment Gravity</h3>
+                    <p style="color:var(--text-muted); font-size:0.85rem; margin-bottom:10px;">The energetic pull of each individual word</p>
+                    <div class="data-display" id="wordDensity">...</div>
+                </div>
+
+                <!-- Section 3: State Interference -->
+                <div class="card">
+                    <h3>3. Multi-Word Interference</h3>
+                    <p style="color:var(--text-muted); font-size:0.85rem; margin-bottom:10px;">Interplay between tokens in the quantum space</p>
+                    <div class="data-display" id="sentenceDensity">...</div>
+                </div>
+
+                <!-- Section 5: Quantum Correlation -->
+                <div class="card">
+                    <h3>5. Quantum Correlation Pool</h3>
+                    <p style="color:var(--text-muted); font-size:0.85rem; margin-bottom:10px;">Density matrix traces and state vectors</p>
+                    <div class="data-display" id="quantumMath">...</div>
+                </div>
+
+                <!-- Section 4: Final Result (Sidebar) -->
+                <div class="card card-outcome">
+                    <div>
+                        <h3>4. Predicted Outcome</h3>
+                        <p style="color:var(--text-muted); font-size:0.85rem; margin-bottom:10px;">The binary collapse of the quantum state</p>
+                    <div style="margin-top: 1rem;">
+                        <div style="display:flex; justify-content:space-between; margin-bottom:0.25rem;">
+                            <span>Positive Ground State |1⟩</span>
+                            <span id="posProb">0%</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar pos-bar" id="posBar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 1rem;">
+                        <div style="display:flex; justify-content:space-between; margin-bottom:0.25rem;">
+                            <span>Negative Ground State |0⟩</span>
+                            <span id="negProb">0%</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar neg-bar" id="negBar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div style="margin-top: auto; padding-bottom: 2px;">
+                        <div style="margin-top: 1rem; text-align: center;" id="finalVerdict">
+                            <!-- Result Badge -->
+                        </div>
+                    </div>
+                    <div id="sarcasmBadge" style="display: none; margin-top: 10px; text-align: center;">
+                        <span class="badge" style="background: rgba(139, 92, 246, 0.2); color: #a78bfa; border: 1px solid rgba(139, 92, 246, 0.5);">⚠️ SARCASM DETECTED</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

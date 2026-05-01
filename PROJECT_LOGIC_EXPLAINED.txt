@@ -1,0 +1,121 @@
+SENTIENTQ: PROJECT STRUCTURE & LOGIC EXPLAINED
+============================================
+
+This file provides a complete, line-by-line justification for every file and logic block in the SentientQ repository.
+
+---
+1. DIRECTORY STRUCTURE OVERVIEW
+---
+
+Root Directory: c:\Users\saive\OneDrive\Desktop\SentientQ (2)\SentientQ (1)\SentientQ\
+
+Folders:
+- .vscode/        -> Editor configuration for Python Interpreters.
+- backend/        -> The computational "Brain" (Python, FastAPI, NumPy).
+- frontend/       -> The visual "Face" (HTML, CSS, JS).
+
+---
+2. INFRASTRUCTURE & SETTINGS
+---
+
+[FILE] .vscode/settings.json
+- PURPOSE: Sets the Python path to "backend/venv/Scripts/python.exe".
+- LOGIC: Ensures the IDE uses the private library folder (venv) instead of the global Windows Python, preventing "Library Not Found" errors.
+
+[FOLDER] backend/venv/
+- PURPOSE: Virtual Environment.
+- LOGIC: Contains the specific versions of NumPy, FastAPI, and Scikit-learn required for the Quantum math. This isolation ensures the project "Runs Anywhere".
+
+[FILE] backend/requirements.txt
+- PURPOSE: Lists Python dependencies.
+- LOGIC: Defines "fastapi", "uvicorn", "numpy", and "scikit-learn". Essential for replicating the environment.
+
+---
+3. BACKEND: THE COMPUTATIONAL BRAIN
+---
+
+[FILE] backend/main.py
+- PURPOSE: The API Orchestrator (FastAPI).
+- LOGIC: 
+    * Creates the web server.
+    * Endpoint [/api/analyze]: Receives text from the UI and calls the VQC Pipeline.
+    * Endpoint [/api/reputation]: Batches car reviews for the dashboard.
+    * CORS Middleware: Highly critical. Allows the frontend files (on your disk) to talk to the backend server (on localhost).
+
+[FILE] backend/vqc_pipeline.py
+- PURPOSE: The Variational Quantum Circuit (VQC) Engine.
+- LOGIC BLOCKS:
+    * [__init__]: Sets up a 2-qubit PennyLane device.
+    * [Angle Encoder]: Maps word embeddings into the quantum circuit as rotation angles.
+    * [Variational Layers]: Trainable quantum gates that "learn" sentiment patterns from the data.
+    * [Measurement]: Collapses the quantum state using the Born Rule to get a final 0-100% Probability.
+
+[FILE] backend/train_embeddings.py
+- PURPOSE: Generates the Word Map.
+- LOGIC: Uses Word2Vec to learn which words are related. It outputs the .npy and .json files below.
+
+[FILE] backend/custom_vocab.json
+- PURPOSE: The Dictionary. 
+- LOGIC: Maps 20,000 words to unique ID numbers (e.g., "amazing" -> 1042).
+
+[FILE] backend/custom_embeddings.npy
+- PURPOSE: Geometric Intelligence.
+- LOGIC: A 20k row matrix containing the 300D vectors for every word.
+
+---
+4. DATA & DATABASE
+---
+
+[FILE] backend/car_reviews.json
+- PURPOSE: The Reputation Database.
+- LOGIC: Contains 20+ reviews for Tesla, BMW, Rivian, etc. Used to calculate real-world brand stability.
+
+---
+5. FRONTEND: THE INTERACTIVE DASHBOARD
+---
+
+[FILE] frontend/index.html
+- PURPOSE: Real-time Analyzer Interface.
+- LOGIC: Divided into 4 Sections for "Explainability":
+    1. Latent Mapping (Raw vector data).
+    2. Word Density (Individual energy patterns).
+    3. Sentence Density (Interference pattern).
+    4. Measured Result (The final collapse).
+
+[FILE] frontend/reputation.html
+- PURPOSE: Executive Brand Dashboard.
+- LOGIC: Visualizes "Stability" vs "Sentiment". High Stability = Everyone agrees. Low Stability = Controversial.
+
+[FILE] frontend/script.js
+- PURPOSE: Analyzer Controller.
+- LOGIC: Uses async/await to fetch data from the FastAPI backend and uses DOM manipulation to update the UI without refreshing the page.
+
+[FILE] frontend/reputation.js
+- PURPOSE: Reputation Logic.
+- LOGIC: 
+    * Calculates the "Spotlight" scroll using setInterval (every 3 seconds).
+    * Aggregates sentiment data from the backend to find brand winners/losers.
+
+[FILE] frontend/style.css
+- PURPOSE: Aesthetics.
+- LOGIC: Implements Glassmorphism using `backdrop-filter: blur()`. Uses vibrant linear-gradients to create a high-end, futuristic feel.
+
+---
+6. THE MATHEMATICAL PHYSICS (SPOON-FED)
+---
+
+A. DIMENSIONALITY REDUCTION (PCA):
+We take 300 numbers per word and squash them to 2 numbers so we can plot them or feed them to the VQC.
+
+B. VQC EMBEDDING:
+Instead of simple mapping, we use Angle Embedding. The word meanings become rotation angles for our qubits.
+
+C. THE VARIATIONAL LAYER:
+The "Intelligence" of the system. By training the parameters ($\theta$), the circuit learns to rotate the quantum state toward the correct sentiment pole based on the input features.
+
+D. TRACE-PURITY (STABILITY):
+For brands, we calculate Tr(ρ²). If Tr=1.0, the brand image is perfectly stable. If Tr=0.5, the brand image is chaotic.
+
+---
+END OF MANUAL
+---
